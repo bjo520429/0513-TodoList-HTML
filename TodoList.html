@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .todo-container {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="todo-title">To-Do List</h1>
+      <div class="todo-container input-group mb-3">
+        <!-- <div class="input-group-text">
+            <input
+            class="form-check-input mt-0"
+            type="checkbox"
+            value=""
+            aria-label="Checkbox for following text input"
+            />
+          </div>
+          <input
+          type="text"
+          class="form-control"
+          aria-label="Text input with checkbox"
+          /> -->
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      const myTodo = {
+        title: "我的代辦清單",
+        items: [
+          {
+            id: 1,
+            content: "項目一",
+            isDone: true,
+          },
+          {
+            id: 2,
+            content: "項目二",
+            isDone: true,
+          },
+        ],
+      };
+    </script>
+    <script>
+      // 取得資料標題，指派到頁面標題
+      const title = document.querySelector(".todo-title");
+      title.textContent = myTodo.title;
+      // 設置項目容器
+      const todoContainer = document.querySelector(".todo-container");
+      // 對資料做逐個提取並轉錄
+      for (let item of myTodo.items) {
+        // 設置資料載體
+        const todoItem = document.createElement("div");
+        todoItem.classList.add("input-group-text");
+
+        const todoCheck = document.createElement("input");
+        todoCheck.classList.add("form-check-input", "mt-0");
+        todoCheck.setAttribute("type", "checkbox");
+        // todoCheck.value = item.isDone;
+        todoCheck.setAttribute(
+          "aria-label",
+          "Checkbox for following text input",
+        );
+        if (item.isDone) {
+          todoCheck.setAttribute("checked", "true");
+        }
+        todoItem.append(todoCheck);
+
+        const checkInput = document.createElement("input");
+        checkInput.classList.add("form-control");
+        checkInput.setAttribute("type", "text");
+        checkInput.setAttribute("aria-label", "Text input with checkbox");
+        checkInput.value = item.content;
+
+        todoContainer.append(todoItem, checkInput);
+      }
+    </script>
+  </body>
+</html>
