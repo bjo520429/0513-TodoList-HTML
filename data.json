@@ -1,0 +1,15 @@
+{
+  "title": "Todo-List",
+  "items": [
+    {
+      "id": 1,
+      "content": "Task1",
+      "isDone": "false"
+    },
+    {
+      "id": 2,
+      "content": "Task2",
+      "isDone": "true"
+    }
+  ]
+}

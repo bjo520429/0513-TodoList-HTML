@@ -1,0 +1,60 @@
+body{
+  background-color: rgb(53, 53, 75);
+  display: flex;
+  justify-content: center;
+}
+.container{
+  background-color: aliceblue;
+  width: 300px;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+h3{
+  text-align: center;
+  margin: 5px auto;
+}
+.inputArea{
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(60, 60, 60,0.25);
+}
+.taskInput{
+  flex-grow: 1;
+  border: none;
+  padding: 5px 10px;
+  outline: none;
+}
+.newTaskBtn{
+  background-color: rgb(53, 53, 75);
+  border: none;
+  color:aliceblue;
+  padding: 5px 8px;
+  cursor:pointer;
+}
+.taskList{
+  list-style-type: none;
+  padding: 0;
+}
+.taskList li{
+  display: flex;
+  padding: 5px 0;
+  border-bottom: 1px solid #ddd;
+}
+.taskList label{
+  flex-grow: 1;
+}
+.taskCheckbox {
+  margin-right: 15px;
+}
+.deleteBtn{
+  border: none;
+  background:none;
+  cursor: pointer;
+  opacity: 0.5;
+}
+.deleteBtn:hover{
+  opacity: 1;
+}
